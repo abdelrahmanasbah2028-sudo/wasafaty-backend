@@ -86,7 +86,19 @@ async function initDb() {
   await query(`
     CREATE TABLE IF NOT EXISTS visits (
       id         SERIAL PRIMARY KEY,
-      visited_at TIMESTAMP DEFAULT NOW()
+      visited_at TIMESTAMP DEFAULT NOW(),
+      ip         TEXT
+    );
+  `);
+  // إضافة عمود ip لو مش موجود
+  await query(`ALTER TABLE visits ADD COLUMN IF NOT EXISTS ip TEXT;`);
+
+  // جدول الزوار الفريدين
+  await query(`
+    CREATE TABLE IF NOT EXISTS unique_visitors (
+      id           SERIAL PRIMARY KEY,
+      ip           TEXT,
+      visited_date DATE DEFAULT CURRENT_DATE
     );
   `);
 
